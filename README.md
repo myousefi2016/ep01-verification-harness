@@ -2,7 +2,7 @@
 
 Companion repository for **AI Software Engineering · Episode 1**.
 
-<!-- [Watch Episode 1 on YouTube](<YOUTUBE_EP01_URL>) -->
+[Watch Episode 1 on YouTube](https://www.youtube.com/watch?v=R2noskkoufQ)
 
 A $5 capture succeeds, the reply gets lost, and the caller retries with the same key. All 12 happy-path tests pass, yet the baseline records $10 spent. This Python ledger lets you reproduce the failure and verify the repair.
 
