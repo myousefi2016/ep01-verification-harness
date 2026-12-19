@@ -1,0 +1,11 @@
+--- retry.py
++++ partial.py
+@@ -118,7 +118,7 @@
+             raise ReservationClosed
+         if amount_cents > hold.amount:
+             raise ExcessCapture
+-        self._unhold(hold, amount_cents)
++        self._unhold(hold, hold.amount)
+         self._holds[reservation_id] = hold._replace(status="captured")
+         self._charge(hold, amount_cents)
+         return self._commit(hold.owner, key, request)

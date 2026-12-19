@@ -1,0 +1,13 @@
+--- ledger_naive_ai.py
++++ mobile.py
+@@ -119,7 +119,9 @@
+                 raise ExcessCapture
+             self._unhold(hold, amount_cents)
+             self._holds[reservation_id] = hold._replace(status="captured")
+-        self._charge(hold, amount_cents)
++        if prior is not None:
++            return prior
++        self._charge(hold, amount_cents)
+         return self._commit(hold.owner, key, request)
+ 
+     def release(self, reservation_id: str, idempotency_key: str) -> Balance:

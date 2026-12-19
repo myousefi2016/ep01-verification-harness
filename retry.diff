@@ -1,0 +1,25 @@
+--- ledger_naive_ai.py
++++ retry.py
+@@ -111,14 +111,15 @@
+         _validate(reservation_id, key, amount=amount_cents)
+         request = ("capture", reservation_id, amount_cents)
+         prior = self._lookup(key, request)
++        if prior is not None:
++            return prior
+         hold = self._get(reservation_id)
+-        if prior is None:
+-            if hold.status != "open":
+-                raise ReservationClosed
+-            if amount_cents > hold.amount:
+-                raise ExcessCapture
+-            self._unhold(hold, amount_cents)
+-            self._holds[reservation_id] = hold._replace(status="captured")
++        if hold.status != "open":
++            raise ReservationClosed
++        if amount_cents > hold.amount:
++            raise ExcessCapture
++        self._unhold(hold, amount_cents)
++        self._holds[reservation_id] = hold._replace(status="captured")
+         self._charge(hold, amount_cents)
+         return self._commit(hold.owner, key, request)
+ 

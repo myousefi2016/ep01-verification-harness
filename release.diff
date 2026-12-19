@@ -1,0 +1,11 @@
+--- partial.py
++++ ledger_fixed.py
+@@ -131,7 +131,7 @@
+         if prior is not None:
+             return prior
+         hold = self._get(reservation_id)
+-        if hold.status == "released":
++        if hold.status != "open":
+             raise ReservationClosed
+         self._unhold(hold, hold.amount)
+         self._holds[reservation_id] = hold._replace(status="released")
